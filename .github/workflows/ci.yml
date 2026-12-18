@@ -10,7 +10,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gitconfig
     steps:
+      - name: Configure Git for SHA-256 repositories
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
